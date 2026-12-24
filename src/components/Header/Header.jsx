@@ -6,7 +6,8 @@ function Header() {
   
   return (  
     <div>
-      <h1 className="header-title">Food Management System this is a test</h1>
+      <h1 className="header-title">Food Management System this is a testss</h1>
+      <h2>Sample test component created</h2>
     </div>
   )
 }
