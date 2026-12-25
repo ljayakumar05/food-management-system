@@ -1,5 +1,12 @@
-.header-title{
-    background-color: #fd2020;
-    color: #333;
-    border: 1px solid #ccc;
+.header {
+    width: 100%;
+    min-height: 80px;
+    padding: 15px 25px;
+    background-color: #064b25;
+    color: #ffffff;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
 }
