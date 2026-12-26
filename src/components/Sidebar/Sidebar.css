@@ -1,0 +1,64 @@
+/* Sidebar Container */
+
+.sidebar{
+    width: var(--sidebar-width);
+    flex-shrink: 0;
+    min-height: calc(100vh - var(--header-height));
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    padding: var(--space-md);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Navigation */
+
+.sidebar-nav{
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+/* Menu Items */
+
+.sidebar-item{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+
+    padding: var(--space-md);
+    border: none;
+    border-radius: var(--radius-md);
+
+    background-color: transparent;
+    color: var(--white-color);
+
+    font-size: var(--font-md);
+    font-weight: var(--font-medium);
+    text-align: left;
+
+    transition: var(--transition);
+}
+
+/* Hover Effect */
+
+.sidebar-item:hover{
+    background-color: var(--hover-color);
+}
+
+/* Active Menu */
+
+.sidebar-item.active{
+    background-color: var(--secondary-color);
+    font-weight: var(--font-semibold);
+}
+
+/* Footer */
+
+.sidebar-footer {
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--hover-color);
+}
