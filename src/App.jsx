@@ -10,7 +10,7 @@ function App() {
   return (  
     <div>
       <Header />
-      <h1>Food Management System</h1>
+      
     </div>
   )
 }
