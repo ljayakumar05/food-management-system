@@ -9,11 +9,20 @@ import Sidebar from './components/Sidebar/Sidebar.jsx'
 
 function App() {
   return (  
-    <div>
+    <div className='app'>
+
       <Header />
-      <Sidebar />
+
+      <div className='app-layout'>
+        <Sidebar />
+
+        <main className='main-content'>
+          <h1>Dashboard</h1>
+          <p>Welcome to Food Management System</p>
+        </main>
+      </div>
     </div>
   )
 }
 
-export default App
+export default App;

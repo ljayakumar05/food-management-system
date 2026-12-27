@@ -1,0 +1,22 @@
+.app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+.app-layout{
+    display: flex;
+    flex: 1;
+}
+.main-content{
+    flex: 1;
+    min-width: 0;
+    padding: var(--space-xl);
+    background-color: var(--background-color);
+}
+.main-content h1{
+    font-size: var(--font-xl);
+    margin-bottom: var(--space-sm);
+}
+.main-content p{
+    font-size: var(--font-md);
+}
