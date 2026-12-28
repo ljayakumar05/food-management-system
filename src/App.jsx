@@ -19,6 +19,7 @@ function App() {
         <main className='main-content'>
           <h1>Dashboard</h1>
           <p>Welcome to Food Management System</p>
+          <p>This is new line for testing progress git github</p>
         </main>
       </div>
     </div>

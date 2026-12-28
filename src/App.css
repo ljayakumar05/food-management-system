@@ -21,3 +21,22 @@
     font-size: var(--font-md);
 }
 
+/* Mobile Responsive Design */
+
+/* ===== Mobile Responsive ===== */
+
+@media screen and (max-width: 768px) {
+
+    .main-content {
+        min-width: 0;
+        padding: var(--mobile-content-padding);
+    }
+
+    .main-content h1 {
+        font-size: var(--font-lg);
+    }
+
+    .main-content p {
+        font-size: var(--font-sm);
+    }
+}
