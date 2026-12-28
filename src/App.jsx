@@ -19,7 +19,7 @@ function App() {
         <main className='main-content'>
           <h1>Dashboard</h1>
           <p>Welcome to Food Management System</p>
-          <p>This is new line for testing progress git github</p>
+          <p className='testLine'>Ok it Working in git code line</p>
         </main>
       </div>
     </div>
