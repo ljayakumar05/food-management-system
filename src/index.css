@@ -53,6 +53,11 @@
 
     /* ===== Transition ===== */
     --transition: all 0.3s ease;
+
+    /* Responsive Layout */
+    --sidebar-mobile-width: 60px;
+    --mobile-content-padding: 12px;
+    --sidebar-icon-size: 22px;
 }
 
 /* ===== Global Reset ===== */
