@@ -135,6 +135,41 @@
     --food-grid-gap: 20px;
     --mobile-food-grid-gap: 12px;
     --mobile-food-price-size: 18px;
+
+    /* ===== Order Cart Variables ===== */
+
+    --cart-width: 320px;
+    --cart-bg: var(--white-color);
+    --cart-border: #e5e7eb;
+    --cart-muted-color: #64748b;
+
+    --cart-image-size: 50px;
+    --cart-quantity-btn-size: 28px;
+    --cart-action-height: 44px;
+    --cart-empty-icon-size: 48px;
+    --cart-total-font-size: 24px;
+    --cart-sticky-top: 0px;
+
+    /* ===== Scrollbar ===== */
+
+    --scrollbar-width: 6px;
+    --scrollbar-track: #f5f7f6;
+    --scrollbar-thumb: #a7c4b0;
+    --scrollbar-hover: var(--secondary-color);
+
+    /* ===== Food Card Layout ===== */
+
+    --food-image-height: 130px;
+    --mobile-food-image-height: 110px;
+
+    --food-grid-gap: 15px;
+    --mobile-food-grid-gap: 10px;
+
+    /* ===== Order Cart Layout ===== */
+
+    --cart-width: 320px;
+    --cart-panel-padding: 15px;
+    --order-content-padding: 20px;
 }
 
 /* ===== Global Reset ===== */
@@ -149,6 +184,7 @@ body {
     font-family: var(--font-family);
     background-color: var(--background-color);
     color: var(--text-color);
+    overflow: hidden;
 }
 
 button,

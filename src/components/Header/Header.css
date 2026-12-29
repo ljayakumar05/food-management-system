@@ -4,6 +4,9 @@
     padding: 15px 25px;
     background-color: #064b25;
     color: #ffffff;
+    flex-shrink: 0;
+    width: 100%;
+    z-index: 100;
 
     display: flex;
     align-items: center;
@@ -13,7 +16,7 @@
 
 /* Logo Section */
 .header-logo{
-    display: flex;
+    display: flex; 
     align-items: center;
     gap: 15px;
 }

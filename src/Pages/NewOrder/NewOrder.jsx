@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import FoodCategory from '../../components/FoodCategory/FoodCategory';
 import FoodSearch from '../../components/FoodSearch/FoodSearch';
 import FoodList from '../../components/FoodList/FoodList';
+import OrderCart from '../../components/OrderCart/OrderCart';
 
 import foodItems from '../../data/foodItems';
 
@@ -17,48 +18,149 @@ function NewOrder() {
     const [searchTerm, setSearchTerm] =
         useState('');
 
-    // Temporary Add Button Function
+    const [cart, setCart] = useState([]);
+
+    // Add Food to Cart
 
     const handleAddFood = (food) => {
-        console.log('Added Food:', food.name);
+
+        if (!food.available) return;
+
+        setCart((prevCart) => {
+
+            const existingItem = prevCart.find(
+                (item) => item.id === food.id
+            );
+
+            if (existingItem) {
+
+                return prevCart.map((item) =>
+                    item.id === food.id
+                        ? {
+                            ...item,
+                            quantity: item.quantity + 1
+                          }
+                        : item
+                );
+            }
+
+            return [
+                ...prevCart,
+                { ...food, quantity: 1 }
+            ];
+        });
     };
 
-    return (
-        <section className="new-order">
+    // Decrease Quantity
 
-            {/* Page Heading */}
+    const handleDecrease = (id) => {
 
-            <div className="new-order-heading">
+        setCart((prevCart) =>
+            prevCart
+                .map((item) =>
+                    item.id === id
+                        ? {
+                            ...item,
+                            quantity: item.quantity - 1
+                          }
+                        : item
+                )
+                .filter((item) => item.quantity > 0)
+        );
+    };
 
-                <h1>New Order</h1>
+    // Remove Food
 
-                <p>Create and manage customer orders</p>
+    const handleRemove = (id) => {
+
+        setCart((prevCart) =>
+            prevCart.filter((item) => item.id !== id)
+        );
+    };
+
+    // Clear Order
+
+    const handleClear = () => {
+        setCart([]);
+    };
+
+    // Calculate Total Amount
+
+    const totalAmount = cart.reduce(
+        (total, item) =>
+            total + item.price * item.quantity,
+        0
+    );
+
+    // Calculate Total Quantity
+
+    const totalItems = cart.reduce(
+        (total, item) => total + item.quantity,
+        0
+    );
+
+    
+return (
+    <section className="new-order">
+
+        <div className="new-order-layout">
+
+            {/* ===== Left Column ===== */}
+
+            <div className="new-order-food">
+
+                {/* Page Heading */}
+
+                <div className="new-order-heading">
+
+                    <h1>New Order</h1>
+
+                    <p>
+                        Create and manage customer orders
+                    </p>
+
+                </div>
+
+                {/* Food Search */}
+
+                <FoodSearch
+                    searchTerm={searchTerm}
+                    setSearchTerm={setSearchTerm}
+                />
+
+                {/* Food Categories */}
+
+                <FoodCategory
+                    activeCategory={activeCategory}
+                    setActiveCategory={setActiveCategory}
+                />
+
+                {/* Food Cards */}
+
+                <FoodList
+                    foods={foodItems}
+                    onAdd={handleAddFood}
+                />
 
             </div>
 
-            {/* Food Search */}
+            {/* ===== Right Column ===== */}
 
-            <FoodSearch
-                searchTerm={searchTerm}
-                setSearchTerm={setSearchTerm}
-            />
-
-            {/* Food Categories */}
-
-            <FoodCategory
-                activeCategory={activeCategory}
-                setActiveCategory={setActiveCategory}
-            />
-
-            {/* Food List */}
-
-            <FoodList
-                foods={foodItems}
+            <OrderCart
+                cart={cart}
                 onAdd={handleAddFood}
+                onDecrease={handleDecrease}
+                onRemove={handleRemove}
+                onClear={handleClear}
+                totalAmount={totalAmount}
+                totalItems={totalItems}
             />
 
-        </section>
+        </div>
+
+    </section>
     );
-}
+
+} 
 
 export default NewOrder;
