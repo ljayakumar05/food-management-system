@@ -231,6 +231,24 @@
     --discount-amount-color: var(--secondary-color);
 
     --billing-summary-gap: 10px;
+
+    /* ===== Payment Variables ===== */
+
+    --payment-btn-height: 48px;
+    --payment-icon-size: 18px;
+    --payment-font-size: 12px;
+    --payment-gap: 8px;
+
+    --payment-bg: #f5f7f6;
+    --payment-border: #d1d5db;
+    --payment-active-bg: var(--light-green);
+    --payment-active-color: var(--secondary-color);
+
+    --cash-input-height: 36px;
+    --cash-input-border: #d1d5db;    
+
+
+
 }
 
 /* ===== Global Reset ===== */

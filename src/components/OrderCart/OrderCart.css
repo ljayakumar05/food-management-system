@@ -331,6 +331,119 @@
 }
 
 
+/* ===== Payment Section ===== */
+
+.payment-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--payment-gap);
+}
+
+.payment-section h4 {
+    margin: 0;
+    font-size: var(--font-sm);
+    font-weight: var(--font-semibold);
+    color: var(--text-color);
+}
+
+/* ===== Payment Methods ===== */
+
+.payment-methods {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--payment-gap);
+}
+
+/* ===== Payment Button ===== */
+
+.payment-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: var(--space-xs);
+    height: var(--payment-btn-height);
+
+    border: 1px solid var(--payment-border);
+    border-radius: var(--radius-md);
+
+    background-color: var(--payment-bg);
+    color: var(--text-color);
+
+    font-family: inherit;
+    font-size: var(--payment-font-size);
+
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.payment-btn svg {
+    width: var(--payment-icon-size);
+    height: var(--payment-icon-size);
+}
+
+/* ===== Active Payment ===== */
+
+.payment-btn.active {
+    background-color: var(--payment-active-bg);
+    color: var(--payment-active-color);
+    border-color: var(--payment-active-color);
+}
+
+/* ===== Cash Payment ===== */
+
+.cash-payment {
+    display: flex;
+    flex-direction: column;
+    gap: var(--payment-gap);
+}
+
+.cash-payment label {
+    font-size: var(--font-sm);
+    color: var(--text-color);
+}
+
+/* ===== Cash Input ===== */
+
+.cash-payment input {
+    width: 100%;
+    height: var(--cash-input-height);
+    box-sizing: border-box;
+
+    padding: 0 var(--space-sm);
+
+    border: 1px solid var(--cash-input-border);
+    border-radius: var(--radius-sm);
+
+    background-color: var(--white-color);
+    color: var(--text-color);
+
+    font-family: inherit;
+    font-size: var(--font-sm);
+}
+
+.cash-payment input:focus {
+    outline: 1px solid var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+/* ===== Balance Amount ===== */
+
+.balance-amount {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    font-size: var(--font-sm);
+}
+
+.balance-amount strong {
+    color: var(--secondary-color);
+    font-weight: var(--font-bold);
+}
+
+
 /* ===== Mobile Responsive ===== */
 
 @media screen and (max-width: 1024px) {

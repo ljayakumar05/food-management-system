@@ -17,13 +17,19 @@ function NewOrder() {
     const [searchTerm, setSearchTerm] =
         useState('');
 
-// ===== Cart State =====
+    // ===== Cart State =====
 
     const [cart, setCart] = useState([]);
 
-// ===== Discount State (NEW) =====
+    // ===== Discount State (NEW) =====
 
     const [discount, setDiscount] = useState(0);
+
+    // ===== Payment States (NEW) =====
+
+    const [paymentMethod, setPaymentMethod] = useState('Cash');
+
+    const [cashReceived, setCashReceived] = useState('');
     
     
     // ===== Food Search & Category Filtering =====
@@ -94,7 +100,7 @@ function NewOrder() {
 
     // Remove Food
 
-    const handleRemove = (id) => {
+    const handleRemove = (id) => { 
 
         setCart((prevCart) =>
             prevCart.filter((item) => item.id !== id)
@@ -103,9 +109,13 @@ function NewOrder() {
 
     // ===== Clear Order =====
 
+    // ===== Clear Order =====
+
     const handleClear = () => {
         setCart([]);
         setDiscount(0);
+        setPaymentMethod('Cash');
+        setCashReceived('');
     };
 
     // Calculate Total Amount
@@ -136,9 +146,31 @@ function NewOrder() {
     // ===== Grand Total =====
 
     const grandTotal = totalAmount - discountAmount;
-    
 
+    // ===== Cash Received Calculation (NEW) =====
+
+    const receivedAmount = Math.max(
+        0,
+        Number(cashReceived) || 0
+    );
+
+    // ===== Balance Amount (NEW) =====
+
+    const balanceAmount = Math.max(
+        0,
+        receivedAmount - grandTotal
+    );
+
+    // ===== Payment Validation (NEW) =====
+
+    const canGenerateBill =
+        cart.length > 0 &&
+        (
+            paymentMethod !== 'Cash' ||
+            receivedAmount >= grandTotal
+        );
     
+  
 return (
     <section className="new-order">
 
@@ -181,10 +213,18 @@ return (
                 onClear={handleClear}
                 totalAmount={totalAmount}
                 totalItems={totalItems}
+
                 discount={discount}
                 setDiscount={setDiscount}
                 discountAmount={discountAmount}
                 grandTotal={grandTotal}
+
+                paymentMethod={paymentMethod}
+                setPaymentMethod={setPaymentMethod}
+                cashReceived={cashReceived}
+                setCashReceived={setCashReceived}
+                balanceAmount={balanceAmount}
+                canGenerateBill={canGenerateBill}
             />
  
         </div>

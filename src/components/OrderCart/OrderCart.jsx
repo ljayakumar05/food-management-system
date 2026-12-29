@@ -1,13 +1,15 @@
-
 import React from 'react';
-
 import {
     ShoppingCart,
     Plus,
     Minus,
     Trash2,
-    ReceiptText
+    ReceiptText,
+    Banknote,
+    QrCode,
+    CreditCard
 } from 'lucide-react';
+import { generateBill } from '../../utils/generateBill';
 
 import './OrderCart.css';
 
@@ -21,12 +23,59 @@ function OrderCart({
     onClear,
     totalAmount,
     totalItems,
+
     discount,
     setDiscount,
     discountAmount,
-    grandTotal
+    grandTotal,
+
+    paymentMethod,
+    setPaymentMethod,
+    cashReceived,
+    setCashReceived,
+    balanceAmount,
+    canGenerateBill
 }) {
 
+    // ===== Payment Methods =====
+
+    const paymentMethods = [
+        {
+            id: 1,
+            name: 'Cash',
+            icon: Banknote
+        },
+        {
+            id: 2,
+            name: 'UPI',
+            icon: QrCode
+        },
+        {
+            id: 3,
+            name: 'Card',
+            icon: CreditCard
+        }
+    ];
+
+        // ===== 02. Handle Generate Bill (NEW) =====
+
+    const handleGenerateBill = () => {
+
+        if (!canGenerateBill) return;
+
+        generateBill({
+            cart,
+            totalAmount,
+            discount,
+            discountAmount,
+            grandTotal,
+            paymentMethod,
+            cashReceived,
+            balanceAmount
+        });
+    };
+
+    // ===== 03. Return JSX =====
     return (
         <aside className="order-cart">
 
@@ -180,33 +229,98 @@ function OrderCart({
 
                 </div>
 
-                {/* ===== 06. Grand Total (NEW) ===== */}
+                {/* ===== Grand Total ===== */}
 
                 <div className="cart-total">
-
                     <span>Grand Total</span>
+                    <strong>₹{grandTotal.toFixed(2)}</strong>
+                </div>
 
-                    <strong>
-                        ₹{grandTotal.toFixed(2)}
-                    </strong>
+                
+                {/* ===== Payment Method Section (NEW) ===== */}
+
+                <div className="payment-section">
+
+                    <h4>Payment Method</h4>
+
+                    <div className="payment-methods">
+
+                        {paymentMethods.map((method) => {
+
+                            const Icon = method.icon;
+
+                            return (
+                                <button
+                                    type="button"
+                                    key={method.id}
+                                    className={`payment-btn ${
+                                        paymentMethod === method.name
+                                            ? 'active'
+                                            : ''
+                                    }`}
+                                    aria-pressed={
+                                        paymentMethod === method.name
+                                    }
+                                    onClick={() => {
+                                        setPaymentMethod(method.name);
+                                        setCashReceived('');
+                                    }}
+                                >
+                                    <Icon />
+                                    <span>{method.name}</span>
+                                </button>
+                            );
+                        })}
+
+                    </div>
 
                 </div>
 
-                {/* ===== 07. Generate Bill ===== */}
+                {/* ===== Cash Payment Section (NEW) ===== */}
+
+                {paymentMethod === 'Cash' && (
+
+                    <div className="cash-payment">
+
+                        <label htmlFor="cash-received">
+                            Cash Received
+                        </label>
+
+                        <input
+                            id="cash-received"
+                            type="number"
+                            min="0"
+                            step="0.01"
+                            placeholder="Enter amount"
+                            value={cashReceived}
+                            disabled={cart.length === 0}
+                            onChange={(e) =>
+                                setCashReceived(e.target.value)
+                            }
+                        />
+
+                        <div className="balance-amount">
+
+                            <span>Balance Amount</span>
+
+                            <strong>
+                                ₹{balanceAmount.toFixed(2)}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                )}
+        
+
+                {/* ===== Generate Bill PDF (UPDATED) ===== */}
 
                 <button
                     type="button"
                     className="generate-bill-btn"
-                    disabled={cart.length === 0}
-                    onClick={() =>
-                        console.log({
-                            cart,
-                            subtotal: totalAmount,
-                            discount,
-                            discountAmount,
-                            grandTotal
-                        })
-                    }
+                    disabled={!canGenerateBill}
+                    onClick={handleGenerateBill}
                 >
                     <ReceiptText />
                     Generate Bill
@@ -225,7 +339,7 @@ function OrderCart({
                 </button>
 
             </div>
-
+ 
         </aside>
     );
 }
