@@ -11,13 +11,20 @@ import './NewOrder.css';
 
 function NewOrder() {
 
-    const [activeCategory, setActiveCategory] =
+    const [activeCategory, setActiveCategory] = 
         useState('All Items');
 
     const [searchTerm, setSearchTerm] =
         useState('');
 
+// ===== Cart State =====
+
     const [cart, setCart] = useState([]);
+
+// ===== Discount State (NEW) =====
+
+    const [discount, setDiscount] = useState(0);
+    
     
     // ===== Food Search & Category Filtering =====
 
@@ -94,10 +101,11 @@ function NewOrder() {
         );
     };
 
-    // Clear Order
+    // ===== Clear Order =====
 
     const handleClear = () => {
         setCart([]);
+        setDiscount(0);
     };
 
     // Calculate Total Amount
@@ -114,6 +122,21 @@ function NewOrder() {
         (total, item) => total + item.quantity,
         0
     );
+
+    // ===== Discount Calculation =====
+
+    const discountPercentage = Math.min(
+        100,
+        Math.max(0, Number(discount) || 0)
+    );
+
+    const discountAmount =
+        (totalAmount * discountPercentage) / 100;
+
+    // ===== Grand Total =====
+
+    const grandTotal = totalAmount - discountAmount;
+    
 
     
 return (
@@ -158,7 +181,11 @@ return (
                 onClear={handleClear}
                 totalAmount={totalAmount}
                 totalItems={totalItems}
-            /> 
+                discount={discount}
+                setDiscount={setDiscount}
+                discountAmount={discountAmount}
+                grandTotal={grandTotal}
+            />
  
         </div>
 

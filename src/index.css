@@ -222,6 +222,15 @@
     --category-bg: #e9eeeb;
     --category-hover-bg: #dcfce7;
     --category-active-bg: var(--secondary-color);
+
+    /* ===== Discount Variables ===== */
+
+    --discount-input-width: 75px;
+    --discount-input-height: 32px;
+    --discount-input-border: #d1d5db;
+    --discount-amount-color: var(--secondary-color);
+
+    --billing-summary-gap: 10px;
 }
 
 /* ===== Global Reset ===== */

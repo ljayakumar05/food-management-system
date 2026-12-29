@@ -263,13 +263,81 @@
     cursor: not-allowed;
 }
 
+
+/* ===== Discount Container ===== */
+
+.cart-discount {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: var(--space-sm);
+
+    font-size: var(--font-sm);
+    color: var(--cart-muted-color);
+}
+
+/* ===== Discount Input ===== */
+
+.cart-discount input {
+    width: var(--discount-input-width);
+    height: var(--discount-input-height);
+
+    padding: var(--space-xs);
+
+    border: 1px solid var(--discount-input-border);
+    border-radius: var(--radius-sm);
+
+    background-color: var(--white-color);
+    color: var(--text-color);
+
+    font-family: inherit;
+    font-size: var(--font-sm);
+    text-align: center;
+}
+
+.cart-discount input:focus {
+    outline: 1px solid var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+/* ===== Discount Amount ===== */
+
+.cart-discount-amount {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    font-size: var(--font-sm);
+    color: var(--cart-muted-color);
+}
+
+.cart-discount-amount span:last-child {
+    color: var(--discount-amount-color);
+    font-weight: var(--font-medium);
+}
+
+/* ===== Billing Summary Spacing ===== */
+
+.cart-summary {
+    gap: var(--billing-summary-gap);
+}
+
+/* ===== Grand Total ===== */
+
+.cart-total {
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--cart-border);
+}
+
+
 /* ===== Mobile Responsive ===== */
 
 @media screen and (max-width: 1024px) {
 
     .order-cart {
         height: auto;
-
+ 
         border-left: none;
         border-top: 1px solid var(--cart-border);
     }

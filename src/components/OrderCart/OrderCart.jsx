@@ -11,6 +11,8 @@ import {
 
 import './OrderCart.css';
 
+// ===== Order Cart Component =====
+
 function OrderCart({
     cart,
     onAdd,
@@ -18,13 +20,17 @@ function OrderCart({
     onRemove,
     onClear,
     totalAmount,
-    totalItems
+    totalItems,
+    discount,
+    setDiscount,
+    discountAmount,
+    grandTotal
 }) {
 
     return (
         <aside className="order-cart">
 
-            {/* Cart Heading */}
+            {/* ===== 01. Cart Heading ===== */}
 
             <div className="cart-heading">
 
@@ -37,7 +43,7 @@ function OrderCart({
 
             </div>
 
-            {/* Cart Items */}
+            {/* ===== 02. Cart Items ===== */}
 
             <div className="cart-items">
 
@@ -58,6 +64,8 @@ function OrderCart({
                             key={item.id}
                         >
 
+                            {/* Food Image & Details */}
+
                             <div className="cart-item-top">
 
                                 <img
@@ -70,6 +78,8 @@ function OrderCart({
                                     <p>₹{item.price} / item</p>
                                 </div>
 
+                                {/* Remove Item */}
+
                                 <button
                                     type="button"
                                     className="remove-item"
@@ -81,6 +91,8 @@ function OrderCart({
 
                             </div>
 
+                            {/* Quantity & Item Total */}
+
                             <div className="cart-item-bottom">
 
                                 <div className="quantity-control">
@@ -88,9 +100,7 @@ function OrderCart({
                                     <button
                                         type="button"
                                         aria-label={`Decrease ${item.name}`}
-                                        onClick={() =>
-                                            onDecrease(item.id)
-                                        }
+                                        onClick={() => onDecrease(item.id)}
                                     >
                                         <Minus />
                                     </button>
@@ -120,31 +130,89 @@ function OrderCart({
 
             </div>
 
-            {/* Billing Summary */}
+            {/* ===== 03. Billing Summary ===== */}
 
             <div className="cart-summary">
+
+                {/* Subtotal */}
 
                 <div className="cart-subtotal">
                     <span>Subtotal</span>
                     <span>₹{totalAmount.toFixed(2)}</span>
                 </div>
 
-                <div className="cart-total">
-                    <span>Total Amount</span>
-                    <strong>₹{totalAmount.toFixed(2)}</strong>
+                {/* ===== 04. Discount Input (NEW) ===== */}
+
+                <div className="cart-discount">
+
+                    <label htmlFor="order-discount">
+                        Discount (%)
+                    </label>
+
+                    <input
+                        id="order-discount"
+                        type="number"
+                        min="0"
+                        max="100"
+                        value={discount}
+                        disabled={cart.length === 0}
+                        onChange={(e) =>
+                            setDiscount(
+                                Math.min(
+                                    100,
+                                    Math.max(0, Number(e.target.value))
+                                )
+                            )
+                        }
+                    />
+
                 </div>
+
+                {/* ===== 05. Discount Amount (NEW) ===== */}
+
+                <div className="cart-discount-amount">
+
+                    <span>Discount Amount</span>
+
+                    <span>
+                        - ₹{discountAmount.toFixed(2)}
+                    </span>
+
+                </div>
+
+                {/* ===== 06. Grand Total (NEW) ===== */}
+
+                <div className="cart-total">
+
+                    <span>Grand Total</span>
+
+                    <strong>
+                        ₹{grandTotal.toFixed(2)}
+                    </strong>
+
+                </div>
+
+                {/* ===== 07. Generate Bill ===== */}
 
                 <button
                     type="button"
                     className="generate-bill-btn"
                     disabled={cart.length === 0}
                     onClick={() =>
-                        console.log('Order:', cart, totalAmount)
+                        console.log({
+                            cart,
+                            subtotal: totalAmount,
+                            discount,
+                            discountAmount,
+                            grandTotal
+                        })
                     }
                 >
                     <ReceiptText />
                     Generate Bill
                 </button>
+
+                {/* ===== 08. Clear Order ===== */}
 
                 <button
                     type="button"
