@@ -1,0 +1,162 @@
+
+/* ===== Food Category Container ===== */
+
+.food-category {
+    width: 100%;
+    margin-top: var(--space-xl);
+    margin-bottom: var(--space-lg);
+}
+
+/* ===== Section Title ===== */
+
+.category-title {
+    font-size: var(--font-xl);
+    font-weight: var(--font-bold);
+    color: var(--text-color);
+    margin-bottom: var(--space-md);
+}
+
+/* ===== Category List ===== */
+
+.category-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+
+/* ===== Category Button ===== */
+
+.category-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+
+    min-height: var(--category-min-height);
+    padding: var(--space-sm) var(--space-lg);
+
+    background-color: var(--category-bg);
+    color: var(--text-color);
+
+    border: none;
+    border-radius: var(--radius-md);
+
+    font-size: var(--font-sm);
+    font-weight: var(--font-semibold);
+
+    white-space: nowrap;
+    transition: var(--transition);
+}
+
+/* ===== Category Icons ===== */
+
+.category-btn svg {
+    width: var(--category-icon-size);
+    height: var(--category-icon-size);
+    color: var(--secondary-color);
+    flex-shrink: 0;
+}
+
+/* ===== Hover Effect ===== */
+
+.category-btn:hover {
+    background-color: var(--category-hover-bg);
+}
+
+/* ===== Active Category ===== */
+
+.category-btn.active {
+    background-color: var(--category-active-bg);
+    color: var(--white-color);
+}
+
+.category-btn.active svg {
+    color: var(--white-color);
+}
+
+/* ===== Mobile Food Category ===== */
+
+@media screen and (max-width: 768px) {
+
+    .food-category {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+
+        margin-top: var(--space-md);
+        margin-bottom: var(--space-md);
+    }
+
+    .category-title {
+        font-size: var(--font-lg);
+        margin-bottom: var(--space-sm);
+    }
+
+    .category-list {
+        display: flex;
+        flex-wrap: nowrap;
+
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+
+        gap: var(--mobile-category-gap);
+
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        padding-bottom: var(--space-sm);
+
+        scrollbar-width: none;
+    }
+
+    .category-list::-webkit-scrollbar {
+        display: none;
+    }
+
+    .category-btn {
+        flex-shrink: 0;
+
+        min-height: var(--mobile-category-height);
+
+        padding: var(--space-sm) var(--space-md);
+
+        font-size: var(--mobile-category-font);
+        white-space: nowrap;
+    }
+
+    .category-btn svg {
+        width: var(--mobile-category-icon);
+        height: var(--mobile-category-icon);
+    }
+}
+
+/* ===== Desktop Responsive ===== */
+
+@media screen and (min-width: 1200px) {
+
+    .category-title {
+        font-size: var(--category-desktop-title);
+        margin-bottom: var(--space-lg);
+    }
+
+    .category-list {
+        gap: var(--category-desktop-gap);
+    }
+
+    .category-btn {
+        min-height: var(--category-desktop-height);
+
+        padding:
+            var(--category-desktop-padding-y)
+            var(--category-desktop-padding-x);
+
+        font-size: var(--category-desktop-font);
+    }
+
+    .category-btn svg {
+        width: var(--category-desktop-icon);
+        height: var(--category-desktop-icon);
+    }
+}

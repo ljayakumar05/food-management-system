@@ -1,0 +1,98 @@
+ 
+/* ===== Food Search Container ===== */
+
+.food-search {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+
+    width: 100%;
+    min-width: 0;
+    min-height: var(--search-height);
+
+    box-sizing: border-box;
+    padding: var(--space-sm) var(--space-md);
+
+    background-color: var(--white-color);
+
+    border: 1px solid var(--search-border-color);
+    border-radius: var(--radius-md);
+
+    transition: var(--transition);
+}
+
+/* ===== Search Icon ===== */
+
+.search-icon {
+    width: var(--search-icon-size);
+    height: var(--search-icon-size);
+    color: var(--secondary-color);
+    flex-shrink: 0;
+}
+
+/* ===== Search Input ===== */
+
+.food-search input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+
+    border: none;
+    outline: none;
+    background-color: transparent;
+
+    font-family: inherit;
+    font-size: var(--font-md);
+    color: var(--text-color);
+}
+
+.food-search input::placeholder {
+    color: var(--search-placeholder-color);
+}
+
+/* ===== Focus Effect ===== */
+
+.food-search:focus-within {
+    border-color: var(--search-focus-color);
+}
+
+/* ===== Clear Button ===== */
+
+.clear-search {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: var(--space-xs);
+
+    background-color: transparent;
+    color: var(--text-color);
+
+    border: none;
+    cursor: pointer;
+}
+
+.clear-search svg {
+    width: var(--search-icon-size);
+    height: var(--search-icon-size);
+}
+
+/* ===== Mobile Responsive ===== */
+
+@media screen and (max-width: 768px) {
+
+    .food-search {
+        min-height: var(--mobile-search-height);
+        padding: var(--space-sm);
+    }
+
+    .food-search input {
+        font-size: var(--font-sm);
+    }
+
+    .search-icon,
+    .clear-search svg {
+        width: var(--mobile-search-icon);
+        height: var(--mobile-search-icon);
+    }
+}

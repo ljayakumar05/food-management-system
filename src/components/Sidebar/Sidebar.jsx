@@ -1,16 +1,15 @@
-
 import React, { useState } from 'react';
-
+import { NavLink } from 'react-router-dom';
 import {
     LayoutDashboard,
     ShoppingCart,
     Utensils,
-    ReceiptText,
+    ReceiptText, 
     ChartNoAxesColumn,
     Users,
     Settings,
     LogOut
-} from 'lucide-react';
+} from 'lucide-react'; 
 
 import './Sidebar.css';
 
@@ -19,14 +18,20 @@ function Sidebar() {
     const [activeMenu, setActiveMenu] = useState('Dashboard');
 
     const menuItems = [
-        { name: 'Dashboard', icon: LayoutDashboard },
-        { name: 'New Order', icon: ShoppingCart },
-        { name: 'Food Menu', icon: Utensils },
-        { name: 'Orders', icon: ReceiptText },
-        { name: 'Reports', icon: ChartNoAxesColumn },
-        { name: 'Customers', icon: Users },
-        { name: 'Settings', icon: Settings }
-    ];
+    { name: 'Dashboard', icon: LayoutDashboard, path: '/' },
+
+    { name: 'New Order', icon: ShoppingCart, path: '/new-order' },
+
+    { name: 'Food Menu', icon: Utensils, path: '/food-menu' },
+
+    { name: 'Orders', icon: ReceiptText, path: '/orders' },
+
+    { name: 'Reports', icon: ChartNoAxesColumn, path: '/reports' },
+
+    { name: 'Customers', icon: Users, path: '/customers' },
+
+    { name: 'Settings', icon: Settings, path: '/settings' }
+];
 
     return(
         <aside className='sidebar'>
@@ -36,23 +41,24 @@ function Sidebar() {
 
                 {menuItems.map((item) => {
 
-                    const Icon = item.icon;
+    const Icon = item.icon;
 
-                    return (
-                        <button
-                            key={item.name}
-                            className={`sidebar-item ${
-                                activeMenu === item.name
-                                    ? 'active'
-                                    : ''
-                            }`}
-                            onClick={() => setActiveMenu(item.name)}
-                        >
-                            <Icon size={22} />
-                            <span>{item.name}</span>
-                        </button>
-                    );
-                })}
+    return (
+        <NavLink
+            key={item.name}
+            to={item.path}
+            end={item.path === '/'}
+            className={({ isActive }) =>
+                `menu-item ${isActive ? 'active' : ''}`
+            }
+        >
+            <Icon />
+
+            <span>{item.name}</span>
+
+        </NavLink>
+    );
+})}
 
             </nav>
 

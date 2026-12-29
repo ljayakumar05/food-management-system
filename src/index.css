@@ -72,6 +72,69 @@
     --stats-icon-size: 50px;
     --stats-card-height: 110px;
     --stats-value-size: 28px;
+
+    /* ===== Food Category ===== */
+
+    --category-bg: #edf0ee;
+    --category-hover-bg: #dcfce7;
+    --category-active-bg: var(--secondary-color);
+    --category-icon-size: 20px;
+    --category-min-height: 45px;
+
+    /* ===== Desktop Food Category ===== */
+
+    --category-desktop-height: 52px;
+    --category-desktop-font: 16px;
+    --category-desktop-icon: 24px;
+    --category-desktop-padding-y: 12px;
+    --category-desktop-padding-x: 22px;
+    --category-desktop-gap: 12px;
+    --category-desktop-title: 28px;
+
+    /* ===== Mobile New Order ===== */
+
+    --mobile-page-title: 22px;
+    --mobile-page-description: 12px;
+    --mobile-category-height: 42px;
+    --mobile-category-icon: 18px;
+    --mobile-category-font: 13px;
+    --mobile-category-gap: 8px;
+
+    /* ===== Food Search ===== */
+
+    --search-height: 48px;
+    --search-icon-size: 22px;
+    --search-border-color: #d1d5db;
+    --search-placeholder-color: #9ca3af;
+    --search-focus-color: var(--secondary-color);
+
+    /* ===== Mobile Food Search ===== */
+
+    --mobile-search-height: 42px;
+    --mobile-search-icon: 18px;
+
+    /* ===== Food Card ===== */
+
+    --food-card-bg: var(--white-color);
+    --food-card-border: #e5e7eb;
+    --food-card-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    --food-card-hover-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+
+    --food-image-ratio: 4 / 3;
+    --food-price-size: 22px;
+    --food-type-size: 12px;
+    --food-indicator-size: 14px;
+    --food-add-height: 36px;
+
+    --veg-color: #15803d;
+    --non-veg-color: #b91c1c;
+    --food-category-color: #64748b;
+
+    /* ===== Food Grid ===== */
+
+    --food-grid-gap: 20px;
+    --mobile-food-grid-gap: 12px;
+    --mobile-food-price-size: 18px;
 }
 
 /* ===== Global Reset ===== */

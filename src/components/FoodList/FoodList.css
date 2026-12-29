@@ -1,0 +1,47 @@
+/* ===== Food Grid ===== */
+
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--food-grid-gap);
+
+    width: 100%;
+    min-width: 0;
+}
+
+/* ===== Small Desktop ===== */
+
+@media screen and (max-width: 1200px) {
+
+    .food-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* ===== Tablet ===== */
+
+@media screen and (max-width: 1024px) {
+
+    .food-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ===== Mobile ===== */
+
+@media screen and (max-width: 768px) {
+
+    .food-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--mobile-food-grid-gap);
+    }
+}
+
+/* ===== Small Mobile ===== */
+
+@media screen and (max-width: 480px) {
+
+    .food-grid {
+        grid-template-columns: 1fr;
+    }
+}

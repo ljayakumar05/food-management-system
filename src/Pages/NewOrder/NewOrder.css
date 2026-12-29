@@ -1,0 +1,51 @@
+ /* ===== New Order Page ===== */
+
+.new-order {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* ===== Page Heading ===== */
+
+.new-order-heading {
+    margin-bottom: var(--space-lg);
+}
+
+.new-order-heading h1 {
+    font-size: var(--font-xl);
+    font-weight: var(--font-bold);
+    color: var(--text-color); 
+    margin-bottom: var(--space-xs);
+}
+
+.new-order-heading p {
+    font-size: var(--font-sm);
+    font-weight: var(--font-normal);
+    color: var(--text-color);
+}
+
+/* ===== Mobile Responsive ===== */
+
+@media screen and (max-width: 768px) {
+
+    .new-order {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .new-order-heading {
+        margin-bottom: var(--space-md);
+    }
+
+    .new-order-heading h1 {
+        font-size: var(--mobile-page-title);
+        margin-bottom: var(--space-xs);
+    }
+
+    .new-order-heading p {
+        font-size: var(--mobile-page-description);
+        line-height: 1.5;
+    }
+}

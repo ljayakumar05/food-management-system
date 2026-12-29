@@ -1,0 +1,183 @@
+
+/* ===== Food Card ===== */
+
+.food-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+
+    background-color: var(--food-card-bg);
+    border: 1px solid var(--food-card-border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--food-card-shadow);
+    overflow: hidden;
+
+    transition: var(--transition);
+}
+
+.food-card:hover {
+    box-shadow: var(--food-card-hover-shadow);
+}
+
+/* ===== Food Image ===== */
+
+.food-image {
+    width: 100%;
+    aspect-ratio: var(--food-image-ratio);
+    overflow: hidden;
+}
+
+.food-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ===== Food Details ===== */
+
+.food-details {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    gap: var(--space-xs);
+    padding: var(--space-md);
+}
+
+/* ===== Food Type ===== */
+
+.food-type {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+
+    font-size: var(--food-type-size);
+    font-weight: var(--font-medium);
+}
+
+.food-type.veg {
+    color: var(--veg-color);
+}
+
+.food-type.non-veg {
+    color: var(--non-veg-color);
+}
+
+.food-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: var(--food-indicator-size);
+    height: var(--food-indicator-size);
+
+    border: 1px solid currentColor;
+}
+
+.food-indicator::after {
+    content: '';
+    width: 60%;
+    height: 60%;
+
+    border-radius: var(--radius-full);
+    background-color: currentColor;
+}
+
+/* ===== Food Name ===== */
+
+.food-name {
+    font-size: var(--font-md);
+    font-weight: var(--font-semibold);
+    color: var(--text-color);
+    overflow-wrap: anywhere;
+}
+
+/* ===== Food Category ===== */
+
+.food-card-category {
+    font-size: var(--font-xs);
+    color: var(--food-category-color);
+}
+
+/* ===== Card Footer ===== */
+
+.food-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: var(--space-xs);
+    margin-top: auto;
+    padding-top: var(--space-sm);
+}
+
+/* ===== Food Price ===== */
+
+.food-price {
+    font-size: var(--food-price-size);
+    font-weight: var(--font-bold);
+    color: var(--secondary-color);
+}
+
+/* ===== Add Button ===== */
+
+.food-add-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+
+    min-height: var(--food-add-height);
+    padding: var(--space-xs) var(--space-md);
+
+    background-color: var(--secondary-color);
+    color: var(--white-color);
+
+    border: none;
+    border-radius: var(--radius-md);
+
+    font-size: var(--font-sm);
+    font-weight: var(--font-medium);
+
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.food-add-btn svg {
+    width: var(--font-md);
+    height: var(--font-md);
+}
+
+.food-add-btn:hover:not(:disabled) {
+    background-color: var(--primary-color);
+}
+
+.food-add-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ===== Mobile Responsive ===== */
+
+@media screen and (max-width: 768px) {
+
+    .food-details {
+        padding: var(--space-sm);
+    }
+
+    .food-name {
+        font-size: var(--font-sm);
+    }
+
+    .food-price {
+        font-size: var(--mobile-food-price-size);
+    }
+
+    .food-add-btn {
+        padding: var(--space-xs) var(--space-sm);
+        font-size: var(--font-xs);
+    }
+}

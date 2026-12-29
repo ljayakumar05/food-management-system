@@ -1,6 +1,4 @@
-
-import React from 'react';
-
+import React, { useState } from 'react';
 import {
     ShoppingCart,
     IndianRupee,
@@ -9,9 +7,12 @@ import {
 } from 'lucide-react';
 
 import StatsCard from '../../components/StatsCard/StatsCard';
+
 import './Dashboard.css';
 
 function Dashboard() {
+
+    const [activeCategory, setActiveCategory] = useState('All Items');
 
     const statsData = [
         {
@@ -67,7 +68,7 @@ function Dashboard() {
                 ))}
 
             </div>
-
+     
         </section>
     );
 }
