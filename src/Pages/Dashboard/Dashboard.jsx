@@ -49,7 +49,7 @@ function Dashboard() {
         <section className="dashboard">
 
             {/* Dashboard Heading */}
-            <div className="dashboard-heading">
+            <div className="dashboard-heading"> 
                 <h1>Dashboard</h1>
                 <p>Welcome to Food Management System</p>
             </div>

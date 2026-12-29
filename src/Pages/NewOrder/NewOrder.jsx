@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 
 import FoodCategory from '../../components/FoodCategory/FoodCategory';
@@ -19,6 +18,23 @@ function NewOrder() {
         useState('');
 
     const [cart, setCart] = useState([]);
+    
+    // ===== Food Search & Category Filtering =====
+
+    const filteredFoods = foodItems.filter((food) => {
+
+        const matchesCategory =
+            activeCategory === 'All Items' ||
+            food.category === activeCategory ||
+            food.type === activeCategory;
+
+        const matchesSearch = food.name
+            .toLowerCase()
+            .includes(searchTerm.trim().toLowerCase());
+
+        return matchesCategory && matchesSearch;
+
+    });
 
     // Add Food to Cart
 
@@ -109,18 +125,6 @@ return (
 
             <div className="new-order-food">
 
-                {/* Page Heading */}
-
-                <div className="new-order-heading">
-
-                    <h1>New Order</h1>
-
-                    <p>
-                        Create and manage customer orders
-                    </p>
-
-                </div>
-
                 {/* Food Search */}
 
                 <FoodSearch
@@ -138,7 +142,7 @@ return (
                 {/* Food Cards */}
 
                 <FoodList
-                    foods={foodItems}
+                    foods={filteredFoods}
                     onAdd={handleAddFood}
                 />
 
@@ -154,8 +158,8 @@ return (
                 onClear={handleClear}
                 totalAmount={totalAmount}
                 totalItems={totalItems}
-            />
-
+            /> 
+ 
         </div>
 
     </section>

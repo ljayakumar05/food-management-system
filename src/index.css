@@ -170,6 +170,58 @@
     --cart-width: 320px;
     --cart-panel-padding: 15px;
     --order-content-padding: 20px;
+
+    /* ===== Sidebar Variables ===== */
+
+    --sidebar-width: 190px;
+    --mobile-sidebar-width: 60px;
+
+    --sidebar-menu-padding: 12px;
+    --sidebar-menu-gap: 10px;
+    --sidebar-icon-size: 20px;
+    --sidebar-font-size: 14px;
+
+    /* ===== Food Empty State ===== */
+
+    --empty-food-icon-size: 48px;
+    --empty-food-min-height: 220px;
+    --empty-food-text-color: #64748b;
+
+    /* ===== Compact New Order UI ===== */
+
+    --order-content-padding: 15px;
+
+    /* ===== Food Search ===== */
+
+    --search-height: 40px;
+    --search-icon-size: 18px;
+    --mobile-search-height: 40px;
+
+    /* ===== Food Category ===== */
+
+    --category-height: 38px;
+    --category-font-size: 13px;
+    --category-icon-size: 18px;
+    --category-gap: 8px;
+    --category-padding-x: 12px;
+    --category-padding-y: 8px;
+
+    /* ===== Section Spacing ===== */
+
+    --order-section-gap: 12px;
+
+    /* ===== Food Category ===== */
+
+    --category-height: 38px;
+    --category-font-size: 13px;
+    --category-icon-size: 18px;
+    --category-gap: 8px;
+    --category-padding-x: 12px;
+    --category-padding-y: 8px;
+
+    --category-bg: #e9eeeb;
+    --category-hover-bg: #dcfce7;
+    --category-active-bg: var(--secondary-color);
 }
 
 /* ===== Global Reset ===== */

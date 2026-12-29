@@ -9,26 +9,6 @@
     overflow: hidden;
 }
 
-/* ===== Page Heading ===== */
-
-.new-order-heading {
-    margin-bottom: var(--space-lg);
-}
-
-.new-order-heading h1 {
-    font-size: var(--font-xl);
-    font-weight: var(--font-bold);
-    color: var(--text-color); 
-    margin-bottom: var(--space-xs);
-}
-
-.new-order-heading p {
-    font-size: var(--font-sm);
-    font-weight: var(--font-normal);
-    color: var(--text-color);
-}
-
-
 /* ===== New Order Two Column Layout ===== */
 
 .new-order-layout {
@@ -58,6 +38,17 @@
 
     overflow-y: auto;
     overflow-x: hidden;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--order-section-gap);
+
+    padding: var(--order-content-padding);
+}
+
+.new-order-food > * {
+    flex-shrink: 0;
 }
 
 /* ===== Tablet & Mobile ===== */
