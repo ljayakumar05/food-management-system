@@ -1,0 +1,56 @@
+
+/* ===== Dashboard Container ===== */
+
+.dashboard {
+    width: 100%;
+}
+
+/* ===== Dashboard Heading ===== */
+
+.dashboard-heading {
+    margin-bottom: var(--space-xl);
+}
+
+.dashboard-heading h1 {
+    font-size: var(--font-xl);
+    font-weight: var(--font-bold);
+    color: var(--text-color);
+}
+
+.dashboard-heading p {
+    margin-top: var(--space-xs);
+    font-size: var(--font-sm);
+}
+
+/* ===== Statistics Grid ===== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)); 
+    gap: var(--space-md);
+}
+
+/* ===== Laptop & Tablet ===== */
+
+@media screen and (max-width: 1200px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ===== Mobile ===== */
+
+@media screen and (max-width: 600px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-sm);
+    }
+
+    .dashboard-heading h1 {
+        font-size: var(--font-lg);
+    }
+
+    .stats-card {
+        padding: var(--space-md);
+    }
+}

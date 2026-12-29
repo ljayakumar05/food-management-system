@@ -1,0 +1,70 @@
+
+/* ===== Statistics Card ===== */
+
+.stats-card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+
+    min-height: var(--stats-card-height);
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+/* ===== Card Background Colors ===== */
+
+.stats-card.orders {
+    background-color: var(--stats-orders-bg);
+}
+
+.stats-card.sales {
+    background-color: var(--stats-sales-bg);
+}
+
+.stats-card.items {
+    background-color: var(--stats-items-bg);
+}
+
+.stats-card.customers {
+    background-color: var(--stats-customers-bg);
+}
+
+/* ===== Card Icon ===== */
+
+.stats-icon {
+    width: var(--stats-icon-size);
+    height: var(--stats-icon-size);
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--stats-icon-bg);
+    color: var(--secondary-color);
+    border-radius: var(--radius-full);
+}
+
+/* ===== Card Information ===== */
+
+.stats-info h3 {
+    font-size: var(--font-sm);
+    font-weight: var(--font-medium);
+    color: var(--text-color);
+}
+
+.stats-info p {
+    margin-top: var(--space-xs);
+    font-size: var(--stats-value-size);
+    font-weight: var(--font-bold);
+    color: var(--primary-color);
+}
+
+/* ===== Hover Effect ===== */
+
+.stats-card:hover {
+    box-shadow: var(--shadow-md);
+}

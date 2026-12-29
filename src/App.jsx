@@ -1,29 +1,30 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
 
-import Header from './components/Header/Header.jsx'
-import Sidebar from './components/Sidebar/Sidebar.jsx'
+import React from 'react';
+
+import Header from './components/Header/Header';
+import Sidebar from './components/Sidebar/Sidebar';
+import Dashboard from './Pages/Dashboard/Dashboard';
+
+import './App.css';
 
 function App() {
-  return (  
-    <div className='app'>
+    return (
+        <div className="app">
 
-      <Header />
+            <Header />
 
-      <div className='app-layout'>
-        <Sidebar />
+            <div className="app-layout">
 
-        <main className='main-content'>
-          <h1>Dashboard</h1>
-          <p>Welcome to Food Management System</p>
-          <p className='testLine'>Ok it Working in git code line</p>
-        </main>
-      </div>
-    </div>
-  )
+                <Sidebar />
+
+                <main className="main-content">
+                    <Dashboard />
+                </main>
+
+            </div>
+
+        </div>
+    );
 }
 
 export default App;

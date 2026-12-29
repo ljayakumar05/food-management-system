@@ -58,6 +58,20 @@
     --sidebar-mobile-width: 60px;
     --mobile-content-padding: 12px;
     --sidebar-icon-size: 22px;
+
+    /* ===== Statistics Card Colors ===== */
+
+    --stats-orders-bg: #e6f7e9;
+    --stats-sales-bg: #dcfce7;
+    --stats-items-bg: #ecfccb;
+    --stats-customers-bg: #d1fae5;
+    --stats-icon-bg: rgba(255, 255, 255, 0.6);
+
+    /* ===== Statistics Card Sizes ===== */
+
+    --stats-icon-size: 50px;
+    --stats-card-height: 110px;
+    --stats-value-size: 28px;
 }
 
 /* ===== Global Reset ===== */
