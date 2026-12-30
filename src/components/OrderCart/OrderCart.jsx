@@ -316,27 +316,38 @@ function OrderCart({
 
                 {/* ===== Generate Bill PDF (UPDATED) ===== */}
 
-                <button
-                    type="button"
-                    className="generate-bill-btn"
-                    disabled={!canGenerateBill}
-                    onClick={handleGenerateBill}
-                >
-                    <ReceiptText />
-                    Generate Bill
-                </button>
+                
+                {/* ===== Cart Action Buttons ===== */}
 
-                {/* ===== 08. Clear Order ===== */}
+                <div className="cart-actions">
 
-                <button
-                    type="button"
-                    className="clear-order-btn"
-                    disabled={cart.length === 0}
-                    onClick={onClear}
-                >
-                    <Trash2 />
-                    Clear Order
-                </button>
+                    {/* Generate Bill Button */}
+
+                    <button
+                        type="button"
+                        className="generate-bill-btn"
+                        disabled={!canGenerateBill}
+                        onClick={handleGenerateBill}
+                    >
+                        <ReceiptText />
+                        Generate Bill
+                    </button>
+
+                    {/* Clear Order Button */}
+
+                    <button
+                        type="button"
+                        className="clear-order-btn"
+                        disabled={cart.length === 0}
+                        onClick={onClear}
+                        title="Clear Order"
+                        aria-label="Clear Order"
+                    >
+                        <Trash2 />
+                    </button>
+
+            </div>
+
 
             </div>
  

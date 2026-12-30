@@ -1,4 +1,3 @@
-
 /* ===== Order Cart Container ===== */
 
 .order-cart {
@@ -443,6 +442,404 @@
     font-weight: var(--font-bold);
 }
 
+/* ===== 01. Compact Order Cart ===== */
+
+.order-cart {
+    display: flex;
+    flex-direction: column;
+
+    height: 100%;
+    min-height: 0;
+
+    padding: var(--cart-panel-padding);
+    gap: var(--cart-item-gap);
+
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* ===== 02. Cart Heading ===== */
+
+.cart-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: var(--space-xs);
+    padding-bottom: var(--space-sm);
+    margin: 0;
+
+    flex-shrink: 0;
+    border-bottom: 1px solid var(--cart-border);
+}
+
+.cart-heading h2 {
+    display: flex;
+    align-items: center;
+
+    gap: var(--space-xs);
+    margin: 0;
+
+    font-size: var(--cart-heading-size);
+    white-space: nowrap;
+}
+
+.cart-heading h2 svg {
+    width: var(--cart-heading-icon-size);
+    height: var(--cart-heading-icon-size);
+    flex-shrink: 0;
+}
+
+.cart-heading p {
+    margin: 0;
+    padding: 4px 8px;
+
+    background-color: var(--light-green);
+    color: var(--secondary-color);
+
+    border-radius: var(--radius-md);
+
+    font-size: var(--font-xs);
+    font-weight: var(--font-medium);
+    white-space: nowrap;
+}
+
+
+/* ===== 03. Cart Items Scroll Area ===== */
+
+.cart-items {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--cart-item-gap);
+
+    padding: var(--space-xs) 0;
+    margin: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: thin;
+}
+
+/* ===== 04. Compact Cart Item ===== */
+
+.cart-item {
+    display: grid;
+    grid-template-columns: var(--cart-item-image-size)
+                           minmax(0, 1fr)
+                           auto;
+
+    column-gap: var(--cart-item-gap);
+    row-gap: 3px;
+
+    align-items: center;
+
+    padding: var(--cart-item-padding);
+    margin: 0;
+
+    flex-shrink: 0;
+
+    border: 1px solid var(--cart-border);
+    border-radius: var(--radius-md);
+}
+
+/* Flatten Existing Layout */
+
+.cart-item-top,
+.cart-item-bottom {
+    display: contents;
+}
+
+/* ===== Food Image ===== */
+
+.cart-item-top img {
+    grid-column: 1;
+    grid-row: 1 / 3;
+
+    width: var(--cart-item-image-size);
+    height: var(--cart-item-image-size);
+
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+}
+
+/* ===== Food Information ===== */
+
+.cart-item-info {
+    grid-column: 2;
+    grid-row: 1;
+
+    min-width: 0;
+}
+
+.cart-item-info h4 {
+    margin: 0;
+
+    font-size: var(--cart-item-name-size);
+    font-weight: var(--font-semibold);
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cart-item-info p {
+    margin: 2px 0 0;
+
+    font-size: var(--cart-item-price-size);
+}
+
+/* ===== Remove Item ===== */
+
+.remove-item {
+    grid-column: 3;
+    grid-row: 1;
+
+    justify-self: end;
+    padding: 2px;
+}
+
+.remove-item svg {
+    width: var(--cart-remove-icon-size);
+    height: var(--cart-remove-icon-size);
+}
+
+/* ===== Quantity Control ===== */
+
+.quantity-control {
+    grid-column: 2;
+    grid-row: 2;
+
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+.quantity-control button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: var(--cart-quantity-btn-size);
+    height: var(--cart-quantity-btn-size);
+
+    padding: 0;
+}
+
+.quantity-control button svg {
+    width: var(--cart-quantity-icon-size);
+    height: var(--cart-quantity-icon-size);
+}
+
+.quantity-control span {
+    min-width: 14px;
+
+    font-size: var(--font-xs);
+    text-align: center;
+}
+
+/* ===== Item Total Price ===== */
+
+.cart-item-bottom strong {
+    grid-column: 3;
+    grid-row: 2;
+
+    justify-self: end;
+
+    font-size: var(--font-sm);
+    white-space: nowrap;
+
+    color: var(--secondary-color);
+}
+
+/* ===== 05. Compact Billing Summary ===== */
+
+.cart-summary {
+    display: flex;
+    flex-direction: column;
+
+    flex-shrink: 0;
+
+    gap: var(--billing-summary-gap);
+    padding-top: var(--space-xs);
+    margin-top: auto;
+}
+
+.cart-subtotal,
+.cart-discount,
+.cart-discount-amount,
+.balance-amount {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    font-size: var(--cart-summary-font-size);
+
+    padding: 0;
+    margin: 0;
+}
+
+/* ===== Discount Input ===== */
+
+.cart-discount input {
+    width: var(--discount-input-width);
+    height: var(--discount-input-height);
+
+    box-sizing: border-box;
+
+    font-size: var(--cart-summary-font-size);
+    padding: 2px var(--space-xs);
+}
+
+/* ===== Grand Total ===== */
+
+.cart-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: var(--space-xs) 0;
+    margin: 0;
+
+    border-top: 1px solid var(--cart-border);
+
+    font-size: var(--font-sm);
+}
+
+.cart-total strong {
+    font-size: var(--cart-total-font-size);
+    font-weight: var(--font-bold);
+
+    color: var(--secondary-color);
+}
+
+/* ===== 06. Compact Payment Section ===== */
+
+.payment-section {
+    gap: var(--payment-gap);
+    margin: 0;
+    padding: 0;
+}
+
+.payment-section h4 {
+    font-size: var(--font-xs);
+    margin: 0;
+}
+
+.payment-methods {
+    gap: var(--payment-gap);
+}
+
+/* ===== Horizontal Payment Buttons ===== */
+
+.payment-btn {
+    display: flex;
+    flex-direction: row;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: var(--payment-gap);
+    height: var(--payment-btn-height);
+
+    padding: 0 var(--space-xs);
+
+    font-size: var(--payment-font-size);
+}
+
+.payment-btn svg {
+    width: var(--payment-icon-size);
+    height: var(--payment-icon-size);
+    flex-shrink: 0;
+}
+
+/* ===== Compact Cash Payment ===== */
+
+.cash-payment {
+    gap: var(--payment-gap);
+}
+
+.cash-payment label {
+    font-size: var(--font-xs);
+}
+
+.cash-payment input {
+    height: var(--cash-input-height);
+    font-size: var(--font-xs);
+}
+
+/* ===== 07. Compact Cart Action Buttons ===== */
+
+.cart-actions {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        var(--cart-clear-btn-width);
+
+    gap: var(--space-xs);
+    margin: 0;
+}
+
+.cart-actions .generate-bill-btn,
+.cart-actions .clear-order-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: var(--cart-action-height);
+
+    padding: 0 var(--space-xs);
+    margin: 0;
+
+    gap: var(--space-xs);
+
+    font-size: var(--font-xs);
+    border-radius: var(--radius-md);
+}
+
+.cart-actions svg {
+    width: var(--cart-action-icon-size);
+    height: var(--cart-action-icon-size);
+
+    flex-shrink: 0;
+}
+
+.cart-actions .clear-order-btn {
+    color: var(--danger-color);
+    border: 1px solid var(--danger-color);
+    background-color: transparent;
+}
+
+/* ===== Compact Cash Payment Layout ===== */
+
+.cash-payment {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--payment-gap);
+}
+
+.cash-payment label {
+    font-size: var(--cart-summary-font-size);
+    margin: 0;
+}
+
+.cash-payment input {
+    width: var(--cash-input-width);
+    height: var(--cash-input-height);
+}
+
+.balance-amount {
+    grid-column: 1 / -1;
+    font-size: var(--cart-summary-font-size);
+}
 
 /* ===== Mobile Responsive ===== */
 
@@ -450,14 +847,28 @@
 
     .order-cart {
         height: auto;
- 
-        border-left: none;
-        border-top: 1px solid var(--cart-border);
+        overflow: visible;
     }
 
     .cart-items {
-        flex: initial;
-        max-height: none;
-        overflow: visible;
+        flex: none;
+        max-height: 320px;
+        overflow-y: auto;
+    }
+
+    .cart-summary {
+        margin-top: 0;
+    }
+}
+
+@media screen and (max-height: 650px)
+       and (min-width: 1025px) {
+
+    .order-cart {
+        overflow-y: auto;
+    }
+
+    .cart-items {
+        min-height: 120px;
     }
 }

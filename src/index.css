@@ -247,7 +247,45 @@
     --cash-input-height: 36px;
     --cash-input-border: #d1d5db;    
 
+    /* ===== Compact Order Cart Variables ===== */
 
+    --cart-panel-padding: 12px;
+    --cart-heading-size: 17px;
+    --cart-heading-icon-size: 20px;
+
+    --cart-item-image-size: 38px;
+    --cart-item-name-size: 12px;
+    --cart-item-price-size: 11px;
+    --cart-item-padding: 8px;
+    --cart-item-gap: 6px;
+
+    --cart-quantity-btn-size: 24px;
+    --cart-quantity-icon-size: 14px;
+    --cart-remove-icon-size: 14px;
+
+    --cart-summary-font-size: 12px;
+    --billing-summary-gap: 6px;
+
+    --discount-input-width: 65px;
+    --discount-input-height: 26px;
+
+    --cart-total-font-size: 20px;
+
+    --payment-btn-height: 32px;
+    --payment-icon-size: 15px;
+    --payment-font-size: 11px;
+    --payment-gap: 5px;
+
+    --cash-input-height: 30px;
+
+    --cart-action-height: 36px;
+    --cart-action-icon-size: 18px;
+    --cart-clear-btn-width: 38px;
+
+    /* ===== Compact Cash Payment ===== */
+
+    --cash-input-width: 110px;
+    --cash-input-height: 30px;
 
 }
 
