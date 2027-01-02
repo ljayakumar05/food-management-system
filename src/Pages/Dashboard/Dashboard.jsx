@@ -51,7 +51,7 @@ function Dashboard() {
             {/* Dashboard Heading */}
             <div className="dashboard-heading"> 
                 <h1>Dashboard</h1>
-                <p>Welcome to Food Management System</p>
+                <p>Welcome to Food Management System's</p>
             </div>
 
             {/* Statistics Cards */}
